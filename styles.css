@@ -1,0 +1,568 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* LEFT SIDEBAR PANEL */
+.left-panel {
+    width: 175px;
+    min-height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-logo img {
+    width: 140px;
+    height: auto;
+}
+
+.sidebar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: auto;
+}
+
+.nav-button {
+    width: 100%;
+    padding: 12px 18px;
+    background: #B3E5FC;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-button.active {
+    background: #81D4FA;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:hover {
+    background: #B3E5FC;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.sidebar-footer p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #c084fc;
+    font-weight: 500;
+}
+
+/* VERTICAL SEPARATOR LINE */
+.vertical-separator {
+    width: 3px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #c084fc 0%, #d8b4fe 100%);
+    position: fixed;
+    left: 175px;
+    top: 0;
+    z-index: 99;
+}
+
+/* MAIN CONTENT AREA */
+.main-area {
+    margin-left: 178px;
+    width: calc(100% - 178px);
+    background: white;
+}
+
+/* HERO SECTION */
+.hero-section {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+}
+
+.hero-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-logo-complete {
+    width: 700px;
+    height: auto;
+}
+
+/* Read More Button */
+.read-more-button {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 14px 50px;
+    background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    transition: all 0.3s ease;
+}
+
+.read-more-button:hover {
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+}
+
+/* TESTIMONIALS SECTION */
+.testimonials-section {
+    padding: 50px 30px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start; /* TOP ALIGNMENT */
+}
+
+/* Individual Testimonial Card */
+.testimonial-card {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    min-height: 550px; /* UNIFORM HEIGHT */
+    border: 3px solid;
+    border-radius: 30px;
+}
+
+/* COLOR-BORDERED CARD THEMES */
+.purple-card {
+    border-color: #a855f7;
+}
+.teal-card {
+    border-color: #14b8a6;
+}
+.blue-card {
+    border-color: #3b82f6;
+}
+
+/* Profile Section (White Background) */
+.profile-section {
+    position: relative;
+    border-radius: 30px 30px 0 0;
+    padding: 35px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background: white;
+}
+
+/* Profile Photo */
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 0;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* Photo + Gear Wrapper */
+.photo-wrapper {
+    position: relative;
+    width: fit-content;
+}
+
+/* Gear Icons - UPDATED POSITION */
+.gear-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 45px;
+    height: 45px;
+    z-index: 10;
+}
+
+.gear-image {
+    width: 100%;
+    height: auto;
+}
+
+/* Quote Mark - REDUCED SIZE */
+/* Quote Mark - REDUCED SIZE */
+.quote-in-gear {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28%;
+}
+
+/* Individual positioning for each color - ADD THIS BELOW */
+.purple-card .quote-in-gear {
+    top: 50%;
+    left: 50%;
+}
+
+.teal-card .quote-in-gear {
+    top: 48%;
+    left: 48%;
+}
+
+.blue-card .quote-in-gear {
+    top: 48%;
+    left: 52%;
+}
+
+/* Profile Info */
+.profile-info {
+    padding-top: 8px;
+    flex-grow: 1;
+}
+
+.student-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.student-year,
+.student-course {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 2px 0;
+    font-weight: 500;
+}
+
+.purple-text { color: #a855f7; }
+.teal-text { color: #14b8a6; }
+.blue-text { color: #3b82f6; }
+
+.stars {
+    color: #fbbf24;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* Testimonial Text Box */
+.testimonial-text {
+    flex-grow: 1;
+    padding: 25px 30px;
+    border-radius: 0 0 27px 27px;
+    display: flex;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* Colored Background Themes */
+.purple-bg,
+.teal-bg,
+.blue-bg {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.purple-bg {
+    background: linear-gradient(135deg, #f3e8ff 0%, #faf5ff 100%);
+}
+
+.teal-bg {
+    background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%);
+}
+
+.blue-bg {
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .testimonials-section {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .left-panel {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .vertical-separator {
+        display: none;
+    }
+
+    .main-area {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-button {
+        min-width: 110px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .testimonial-card {
+        width: 100%;
+        max-width: 380px;
+        min-height: auto;
+    }
+}
+/* Add these styles to your existing styles.css file */
+
+/* Enhanced Navigation Button Hover */
+.nav-button:hover {
+    background: #4dd0e1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(77, 208, 225, 0.4);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+}
+
+/* Sidebar Logo Hover */
+.sidebar-logo img {
+    transition: transform 0.3s ease;
+}
+
+.sidebar-logo img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Enhanced Read More Button Hover */
+.read-more-button {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 14px 50px;
+    background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    transition: all 0.4s ease;
+}
+
+.read-more-button:hover {
+    transform: translateX(-50%) translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+    background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+}
+
+.read-more-button:active {
+    transform: translateX(-50%) translateY(-3px) scale(1.02);
+}
+
+/* Hero Logo Animation on Hover */
+.hero-logo-complete {
+    transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.hero-logo-complete:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 10px 20px rgba(168, 85, 247, 0.3));
+}
+
+/* Testimonial Card Float Effect */
+.testimonial-card {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    min-height: 550px;
+    border: 3px solid;
+    border-radius: 30px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Purple Card Hover */
+.purple-card {
+    border-color: #a855f7;
+}
+
+.purple-card:hover {
+    border-color: #9333ea;
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+}
+
+/* Teal Card Hover */
+.teal-card {
+    border-color: #14b8a6;
+}
+
+.teal-card:hover {
+    border-color: #0d9488;
+    box-shadow: 0 20px 40px rgba(20, 184, 166, 0.3);
+}
+
+/* Blue Card Hover */
+.blue-card {
+    border-color: #3b82f6;
+}
+
+.blue-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+}
+
+/* Profile Photo Hover Effect */
+.profile-photo {
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover .profile-photo {
+    transform: scale(1.08);
+}
+
+/* Gear Animation on Hover */
+.gear-image {
+    transition: transform 0.6s ease;
+}
+
+.testimonial-card:hover .gear-image {
+    transform: rotate(180deg);
+}
+
+/* Stars Glow on Hover */
+.stars {
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover .stars {
+    color: #f59e0b;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+    transform: scale(1.1);
+}
+
+/* Student Name Hover */
+.student-name {
+    transition: color 0.3s ease;
+}
+
+.purple-card:hover .student-name {
+    color: #7c3aed;
+}
+
+.teal-card:hover .student-name {
+    color: #0d9488;
+}
+
+.blue-card:hover .student-name {
+    color: #2563eb;
+}
+
+/* Testimonial Text Background Pulse */
+.testimonial-text {
+    transition: background 0.4s ease;
+}
+
+.purple-card:hover .purple-bg {
+    background: linear-gradient(135deg, #ede9fe 0%, #f3e8ff 100%);
+}
+
+.teal-card:hover .teal-bg {
+    background: linear-gradient(135deg, #99f6e4 0%, #ccfbf1 100%);
+}
+
+.blue-card:hover .blue-bg {
+    background: linear-gradient(135deg, #bfdbfe 0%, #dbeafe 100%);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Remove transition from elements that shouldn't have it */
+.hero-bg-image,
+.vertical-separator,
+.main-area {
+    transition: none;
+}
+
+/* Add subtle hover to sidebar footer */
+.sidebar-footer {
+    transition: transform 0.3s ease;
+}
+
+.sidebar-footer:hover {
+    transform: scale(1.05);
+}
+
+.sidebar-footer p {
+    transition: color 0.3s ease;
+}
+
+.sidebar-footer:hover p {
+    color: #a855f7;
+}

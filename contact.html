@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEMPath - Contact Us</title>
+    <link rel="stylesheet" href="styles-contact.css">
+</head>
+<body>
+    <!-- Left Sidebar Panel -->
+    <aside class="left-panel">
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <img src="assets/sidebar-logo.png" alt="STEMPath Logo">
+        </div>
+
+        <!-- Navigation Buttons -->
+        <nav class="sidebar-nav">
+            <button class="nav-button" onclick="window.location.href='index.html'">Main Page</button>
+            <button class="nav-button" onclick="window.location.href='quiz.html'">STEMPath Quiz</button>
+            <button class="nav-button" onclick="window.location.href='guide.html'">STEM Guide</button>
+            <button class="nav-button" onclick="window.location.href='faqs.html'">FAQs</button>
+            <button class="nav-button active" onclick="window.location.href='contact.html'">Contact Us</button>
+        </nav>
+
+        <!-- Footer Text -->
+        <div class="sidebar-footer">
+            <p>No. 1 STEM-centered<br>Diagnostic Test in the<br>Philippines</p>
+        </div>
+    </aside>
+
+    <!-- Vertical Separator Line -->
+    <div class="vertical-separator"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+        <!-- Background Image -->
+        <img src="assets/quiz-background.jpg" alt="Background" class="contact-bg-image">
+
+        <!-- Contact Content -->
+        <div class="contact-content">
+            <!-- STEMPath Logo -->
+            <div class="logo-container">
+                <img src="assets/stempath-logo-complete.png" alt="STEMPath Logo" class="stempath-logo">
+            </div>
+
+            <!-- Contact Buttons -->
+            <div class="contact-buttons">
+                <!-- Email Button -->
+                <button class="contact-btn email-btn" onclick="confirmEmail()">
+                    STEMPATH@gmail.com
+                </button>
+
+                <!-- Phone Button -->
+                <button class="contact-btn phone-btn" onclick="confirmAddContact()">
+                    955-4034
+                </button>
+
+                <!-- Facebook Button -->
+                <button class="contact-btn facebook-btn" onclick="confirmFacebook()">
+                    STEMPATH/Facebook.com
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script-contact.js"></script>
+</body>
+</html>

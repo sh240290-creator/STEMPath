@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEMPath Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: white;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* LEFT SIDEBAR */
+        .left-panel {
+            width: 175px;
+            min-height: 100vh;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo img {
+            width: 140px;
+            height: auto;
+        }
+
+        .sidebar-nav {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: auto;
+        }
+
+        .nav-button {
+            width: 100%;
+            padding: 12px 18px;
+            background: #B3E5FC;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button.active {
+            background: #81D4FA;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .sidebar-footer p {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #c084fc;
+            font-weight: 500;
+        }
+
+        /* VERTICAL SEPARATOR */
+        .vertical-separator {
+            width: 3px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #c084fc 0%, #d8b4fe 100%);
+            position: fixed;
+            left: 175px;
+            top: 0;
+            z-index: 99;
+        }
+
+        /* MAIN AREA */
+        .main-area {
+            margin-left: 178px;
+            width: calc(100% - 178px);
+            background: white;
+            min-height: 100vh;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* QUIZ CONTAINER */
+        .quiz-container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h1 {
+            font-size: 36px;
+            color: #7c3aed;
+            margin-bottom: 15px;
+        }
+
+        .quiz-header p {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #14b8a6);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* QUESTION CARD */
+        .question-card {
+            background: white;
+            border: 3px solid #a855f7;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-text {
+            font-size: 22px;
+            color: #1f2937;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* AGREEMENT SCALE */
+        .scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .scale-option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scale-option:hover {
+            border-color: #a855f7;
+            background: #faf5ff;
+        }
+
+        .scale-option.selected {
+            border-color: #a855f7;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+        }
+
+        .scale-option input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .scale-option label {
+            font-size: 16px;
+            color: #374151;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* NAVIGATION BUTTONS */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .quiz-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-back:hover {
+            background: #d1d5db;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            flex: 1;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-next:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* RESULT PAGE */
+        .result-container {
+            text-align: center;
+        }
+
+        .result-header {
+            margin-bottom: 40px;
+        }
+
+        .result-header h1 {
+            font-size: 42px;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .result-course {
+            font-size: 32px;
+            color: #14b8a6;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .result-description {
+            background: linear-gradient(135deg, #faf5ff 0%, #f0fdfa 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #a855f7;
+        }
+
+        .result-description p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #374151;
+            margin-bottom: 15px;
+        }
+
+        .result-traits {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .result-traits h3 {
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .result-traits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .result-traits li {
+            padding: 8px 0;
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        .result-traits li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Sidebar -->
+    <aside class="left-panel">
+        <div class="sidebar-logo">
+            <img src="assets/sidebar-logo.png" alt="STEMPath Logo">
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-button" onclick="window.location.href='index.html'">Main Page</button>
+            <button class="nav-button active">STEMPath Quiz</button>
+            <button class="nav-button" onclick="window.location.href='guide.html'">STEM Guide</button>
+            <button class="nav-button">FAQs</button>
+            <button class="nav-button">Contact Us</button>
+        </nav>
+        <div class="sidebar-footer">
+            <p>No. 1 STEM-centered<br>Diagnostic Test in the<br>Philippines</p>
+        </div>
+    </aside>
+
+    <!-- Vertical Separator -->
+    <div class="vertical-separator"></div>
+
+    <!-- Main Quiz Area -->
+    <main class="main-area">
+        <div class="quiz-container">
+            <!-- Quiz Section -->
+            <div id="quizSection">
+                <div class="quiz-header">
+                    <h1>Discover Your STEM Path</h1>
+                    <p>Answer honestly based on your genuine interests and preferences</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Question 1 of 30</p>
+                </div>
+
+                <!-- Question Card -->
+                <div class="question-card">
+                    <p class="question-text" id="questionText"></p>
+                    <div class="scale-container" id="scaleContainer"></div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="nav-buttons">
+                    <button class="quiz-btn btn-back" id="backBtn" onclick="previousQuestion()">Back</button>
+                    <button class="quiz-btn btn-next" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="resultSection" class="hidden result-container">
+                <div class="result-header">
+                    <h1>Your Perfect STEM Match!</h1>
+                    <p class="result-course" id="resultCourse"></p>
+                </div>
+                <div class="result-description">
+                    <p id="resultDescription"></p>
+                    <div class="result-traits">
+                        <h3>Why This Course Fits You:</h3>
+                        <ul id="resultTraits"></ul>
+                    </div>
+                </div>
+                <button class="btn-restart" onclick="restartQuiz()">Take Quiz Again</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="quiz-data.js"></script>
+    <script src="quiz-logic.js"></script>
+</body>
+</html>

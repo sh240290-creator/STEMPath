@@ -1,0 +1,284 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* LEFT SIDEBAR PANEL */
+.left-panel {
+    width: 175px;
+    min-height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-logo img {
+    width: 140px;
+    height: auto;
+}
+
+.sidebar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: auto;
+}
+
+.nav-button {
+    width: 100%;
+    padding: 12px 18px;
+    background: #B3E5FC;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-button.active {
+    background: #81D4FA;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button:hover {
+    background: #B3E5FC;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.sidebar-footer p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #c084fc;
+    font-weight: 500;
+}
+
+/* VERTICAL SEPARATOR LINE */
+.vertical-separator {
+    width: 3px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #c084fc 0%, #d8b4fe 100%);
+    position: fixed;
+    left: 175px;
+    top: 0;
+    z-index: 99;
+}
+
+/* MAIN CONTENT AREA */
+.main-area {
+    margin-left: 178px;
+    width: calc(100% - 178px);
+    background: white;
+    position: relative;
+}
+
+/* GUIDE SECTION */
+.guide-section {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 30px 50px 50px 50px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Image */
+.guide-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 1;
+}
+
+/* Header Container */
+.header-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.what-is-text {
+    width: auto;
+    height: 110px;
+    flex-shrink: 0;
+}
+
+.think-smart-element {
+    width: auto;
+    height: 110px;
+    flex: 1;
+    max-width: 500px;
+    object-fit: contain;
+}
+
+.stem-text {
+    width: auto;
+    height: 110px;
+    flex-shrink: 0;
+}
+
+/* Three Columns Container */
+.columns-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    flex: 1;
+}
+
+/* Individual Column */
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.character-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 5px;
+}
+
+.column-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.science-title {
+    color: #14b8a6 !important;
+}
+
+.tech-title {
+    color: #a855f7 !important;
+}
+
+.math-title {
+    color: #10b981 !important;
+}
+
+.column-text {
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: justify;
+    font-weight: 400;
+    width: 100%;
+    padding: 0 10px;
+}
+
+.science-text {
+    color: #a855f7 !important;
+}
+
+.tech-text {
+    color: #14b8a6 !important;
+}
+
+.math-text {
+    color: #a855f7 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .columns-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .column {
+        max-width: 400px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .left-panel {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .vertical-separator {
+        display: none;
+    }
+
+    .main-area {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-button {
+        min-width: 110px;
+        font-size: 12px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .guide-section {
+        padding: 30px 20px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .what-is-text,
+    .stem-text {
+        height: 60px;
+    }
+
+    .think-smart-element {
+        max-width: 100%;
+    }
+}
